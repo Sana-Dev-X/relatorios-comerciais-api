@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: relatorios
+      POSTGRES_USER: relatorios
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-relatorios123}
+    ports:
+      - "5434:5432"
+    volumes:
+      - relatorios_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relatorios"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/relatorios
+      DB_USERNAME: relatorios
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-relatorios123}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  relatorios_data:

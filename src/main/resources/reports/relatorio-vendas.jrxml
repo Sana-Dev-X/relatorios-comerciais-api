@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE jasperReport PUBLIC "-//JasperReports//DTD Report Design//EN" "http://jasperreports.sourceforge.net/dtds/jasperreport.dtd">
+<jasperReport name="RelatorioVendas" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30">
+  <property name="net.sf.jasperreports.awt.ignore.missing.font" value="true"/>
+  <parameter name="PERIODO" class="java.lang.String"/>
+  <parameter name="CATEGORIA" class="java.lang.String"/>
+  <parameter name="TOTAL" class="java.lang.String"/>
+  <parameter name="TICKET" class="java.lang.String"/>
+  <parameter name="QUANTIDADE" class="java.lang.String"/>
+  <field name="numeroPedido" class="java.lang.String"/>
+  <field name="dataVenda" class="java.time.LocalDate"/>
+  <field name="cliente" class="java.lang.String"/>
+  <field name="vendedor" class="java.lang.String"/>
+  <field name="categoria" class="java.lang.String"/>
+  <field name="valor" class="java.math.BigDecimal"/>
+  <title>
+    <band height="150">
+      <staticText><reportElement x="0" y="0" width="535" height="32"/><textElement><font size="22" isBold="true"/></textElement><text>Relatório Comercial</text></staticText>
+      <staticText><reportElement x="0" y="40" width="120" height="18"/><textElement><font size="10" isBold="true"/></textElement><text>Período</text></staticText>
+      <textField><reportElement x="120" y="40" width="415" height="18"/><textFieldExpression>$P{PERIODO}</textFieldExpression></textField>
+      <staticText><reportElement x="0" y="62" width="120" height="18"/><textElement><font size="10" isBold="true"/></textElement><text>Categoria</text></staticText>
+      <textField><reportElement x="120" y="62" width="415" height="18"/><textFieldExpression>$P{CATEGORIA}</textFieldExpression></textField>
+      <staticText><reportElement x="0" y="94" width="120" height="18"/><textElement><font size="10" isBold="true"/></textElement><text>Total faturado</text></staticText>
+      <textField><reportElement x="120" y="94" width="150" height="18"/><textFieldExpression>$P{TOTAL}</textFieldExpression></textField>
+      <staticText><reportElement x="290" y="94" width="100" height="18"/><textElement><font size="10" isBold="true"/></textElement><text>Ticket médio</text></staticText>
+      <textField><reportElement x="390" y="94" width="145" height="18"/><textFieldExpression>$P{TICKET}</textFieldExpression></textField>
+      <textField><reportElement x="0" y="120" width="535" height="18"/><textFieldExpression>$P{QUANTIDADE}</textFieldExpression></textField>
+    </band>
+  </title>
+  <columnHeader>
+    <band height="28">
+      <staticText><reportElement x="0" y="4" width="70" height="20"/><textElement><font isBold="true"/></textElement><text>Pedido</text></staticText>
+      <staticText><reportElement x="75" y="4" width="70" height="20"/><textElement><font isBold="true"/></textElement><text>Data</text></staticText>
+      <staticText><reportElement x="150" y="4" width="145" height="20"/><textElement><font isBold="true"/></textElement><text>Cliente</text></staticText>
+      <staticText><reportElement x="300" y="4" width="100" height="20"/><textElement><font isBold="true"/></textElement><text>Vendedor</text></staticText>
+      <staticText><reportElement x="405" y="4" width="70" height="20"/><textElement><font isBold="true"/></textElement><text>Categoria</text></staticText>
+      <staticText><reportElement x="480" y="4" width="55" height="20"/><textElement><font isBold="true"/></textElement><text>Valor</text></staticText>
+    </band>
+  </columnHeader>
+  <detail>
+    <band height="25">
+      <textField><reportElement x="0" y="3" width="70" height="18"/><textFieldExpression>$F{numeroPedido}</textFieldExpression></textField>
+      <textField pattern="dd/MM/yyyy"><reportElement x="75" y="3" width="70" height="18"/><textFieldExpression>$F{dataVenda}</textFieldExpression></textField>
+      <textField><reportElement x="150" y="3" width="145" height="18"/><textElement textAlignment="Left"/><textFieldExpression>$F{cliente}</textFieldExpression></textField>
+      <textField><reportElement x="300" y="3" width="100" height="18"/><textFieldExpression>$F{vendedor}</textFieldExpression></textField>
+      <textField><reportElement x="405" y="3" width="70" height="18"/><textElement><font size="8"/></textElement><textFieldExpression>$F{categoria}</textFieldExpression></textField>
+      <textField pattern="#,##0.00"><reportElement x="480" y="3" width="55" height="18"/><textElement textAlignment="Right"/><textFieldExpression>$F{valor}</textFieldExpression></textField>
+    </band>
+  </detail>
+  <pageFooter>
+    <band height="24"><textField><reportElement x="0" y="4" width="535" height="16"/><textElement textAlignment="Center"><font size="8" isItalic="true"/></textElement><textFieldExpression>"Projeto demonstrativo — dados fictícios | Página " + $V{PAGE_NUMBER}</textFieldExpression></textField></band>
+  </pageFooter>
+</jasperReport>
